@@ -53,9 +53,26 @@
       thanksMessage: "日常に寄り添う、心地よい一着を。<br>もっと自由に、もっと自分らしく。<br>NOLUEが、あなたの毎日を彩りますように。",
       backToTop: "TOPに戻る",
       thanksDisclaimer: "※こちらはデモサイトです。実際のご注文・決済・商品の発送は行われません。",
+      privacyLink: "プライバシーポリシー / Privacy Policy",
+      cookieSettings: "Cookie設定",
+      footerPrivacy: "プライバシーとCookieの設定",
+      cookieBannerLabel: "Cookieの同意設定",
+      cookieBannerTitle: "Cookieの利用について",
+      cookieBannerMessage: "同意いただいた場合のみ、GA4を使ってユーザー行動を分析します。選択はフッターからいつでも変更できます。",
+      cookieAccept: "同意する",
+      cookieReject: "拒否する",
+      privacyTitle: "プライバシーポリシー",
+      privacyIntro: "NOLUEは、ポートフォリオおよびマーケティング検証を目的とした自主制作のデモサイトです。実際の商品販売、注文受付、決済、商品の発送は行いません。",
+      privacyAnalyticsTitle: "アクセス解析について",
+      privacyAnalyticsBody: "同意をいただいた場合に限り、Google Analytics 4（GA4）を利用してページ閲覧や商品への操作などのユーザー行動を計測します。データはユーザー行動の分析とサイト改善に使用します。",
+      privacyDataBody: "GA4により、ページ閲覧・操作履歴、端末やブラウザーの情報、Cookie等を用いた識別情報などが収集される場合があります。Googleによるデータ処理はGoogleのポリシーに従います。",
+      privacyCookieTitle: "Cookieの利用について",
+      privacyCookieBody: "GA4はアクセス解析のためにCookie等を使用する場合があります。同意するまではGA4の計測タグを読み込まず、拒否を選択した場合も計測しません。同意・拒否の選択はこのブラウザーに保存され、フッターのCookie設定からいつでも変更できます。",
+      backToSite: "NOLUEトップへ",
       pageTitles: {
         product: "NOLUE | EFFORTLESS OVERSIZE SHIRT",
-        thanks: "ありがとうございます | NOLUE"
+        thanks: "ありがとうございます | NOLUE",
+        privacy: "プライバシーポリシー | NOLUE"
       }
     },
     en: {
@@ -107,9 +124,26 @@
       thanksMessage: "A comfortable essential for everyday.<br>Wear it your way, with a little more freedom.<br>May NOLUE bring a little more color to your every day.",
       backToTop: "Back to top",
       thanksDisclaimer: "Note: This is a demo site. No orders, payments, or product shipments are made.",
+      privacyLink: "Privacy Policy / プライバシーポリシー",
+      cookieSettings: "Cookie settings",
+      footerPrivacy: "Privacy and cookie settings",
+      cookieBannerLabel: "Cookie consent",
+      cookieBannerTitle: "Your cookie choice",
+      cookieBannerMessage: "We use GA4 to analyze site activity only if you consent. You can change your choice anytime in the footer.",
+      cookieAccept: "Accept",
+      cookieReject: "Decline",
+      privacyTitle: "Privacy Policy",
+      privacyIntro: "NOLUE is an independently created demo site for a portfolio and marketing research. It does not sell products, accept orders or payments, or ship items.",
+      privacyAnalyticsTitle: "Analytics",
+      privacyAnalyticsBody: "With your consent, we use Google Analytics 4 (GA4) to measure user activity such as page views and product interactions. We use this data to analyze how the site is used and to improve it.",
+      privacyDataBody: "GA4 may collect page and interaction data, device and browser information, and identifiers using cookies or similar technologies. Google processes data under its applicable policies.",
+      privacyCookieTitle: "Cookies",
+      privacyCookieBody: "GA4 may use cookies and similar technologies for analytics. The GA4 tag is not loaded until you consent, and analytics does not run if you decline. Your choice is saved in this browser and can be changed anytime using Cookie settings in the footer.",
+      backToSite: "Back to NOLUE",
       pageTitles: {
         product: "NOLUE | EFFORTLESS OVERSIZE SHIRT",
-        thanks: "THANK YOU! | NOLUE"
+        thanks: "THANK YOU! | NOLUE",
+        privacy: "Privacy Policy | NOLUE"
       }
     }
   };
@@ -126,13 +160,82 @@
     }
   };
 
-  window.dataLayer = window.dataLayer || [];
+  var gaMeasurementId = "G-V7NQSVXP17";
+  var consentStorageKey = "nolue_cookie_consent";
+  var consentChoice = window.localStorage.getItem(consentStorageKey);
+  var analyticsEnabled = false;
+  var gtagInitialized = false;
+  var initialAnalyticsSent = false;
 
   function track(eventName, parameters) {
+    if (!analyticsEnabled || typeof window.gtag !== "function") return;
     var eventData = Object.assign({}, parameters || {});
-    eventData.event = eventName;
     eventData.site_language = language;
-    window.dataLayer.push(eventData);
+    window.gtag("event", eventName, eventData);
+  }
+
+  function sendInitialAnalytics() {
+    if (initialAnalyticsSent) return;
+    initialAnalyticsSent = true;
+    track("page_view", {
+      page_type: page,
+      page_location: window.location.href,
+      page_title: document.title
+    });
+    if (Object.keys(utmParameters).length) {
+      track("nolue_traffic", Object.assign({}, utmParameters, { page_type: page }));
+    }
+    if (page === "thanks") track("thank_you_view", { page_type: page });
+  }
+
+  function initializeAnalytics() {
+    if (!gtagInitialized) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("consent", "default", { analytics_storage: "granted" });
+      window.gtag("config", gaMeasurementId, { send_page_view: false });
+
+      var analyticsScript = document.createElement("script");
+      analyticsScript.async = true;
+      analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + gaMeasurementId;
+      analyticsScript.addEventListener("error", function () {
+        analyticsEnabled = false;
+        gtagInitialized = false;
+        console.error("Unable to load the GA4 tag.");
+      });
+      document.head.appendChild(analyticsScript);
+      gtagInitialized = true;
+    } else {
+      window.gtag("consent", "update", { analytics_storage: "granted" });
+    }
+
+    analyticsEnabled = true;
+    sendInitialAnalytics();
+    if (typeof sectionObserver !== "undefined") {
+      document.querySelectorAll("[data-section-name]").forEach(function (section) {
+        if (viewedSections.has(section.dataset.sectionName)) return;
+        sectionObserver.unobserve(section);
+        sectionObserver.observe(section);
+      });
+    }
+    if (typeof recordScrollDepth === "function") recordScrollDepth();
+  }
+
+  function updateConsent(choice) {
+    consentChoice = choice;
+    window.localStorage.setItem(consentStorageKey, choice);
+    document.getElementById("cookie-consent").hidden = true;
+    if (choice === "accepted") {
+      initializeAnalytics();
+    } else {
+      analyticsEnabled = false;
+      if (gtagInitialized) {
+        window.gtag("consent", "update", { analytics_storage: "denied" });
+      }
+    }
   }
 
   function renderSelectionHints() {
@@ -205,10 +308,9 @@
     if (value) utmParameters["utm_" + key] = value;
   });
   if (Object.keys(utmParameters).length) {
-    track("nolue_traffic", Object.assign({}, utmParameters, { page_type: page }));
     document.querySelectorAll("a[href]").forEach(function (link) {
       var destination = new URL(link.href, window.location.href);
-      if (destination.origin !== window.location.origin || !/(?:index|thanks)\.html$/.test(destination.pathname)) return;
+      if (destination.origin !== window.location.origin || !/(?:index|thanks|privacy)\.html$/.test(destination.pathname)) return;
       Object.keys(utmParameters).forEach(function (key) {
         destination.searchParams.set(key, utmParameters[key]);
       });
@@ -222,9 +324,13 @@
         page_type: page,
         link_text: element.textContent.trim()
       };
-      if (element.dataset.track === "interest_cta_click") {
+      if (element.dataset.ctaLocation) parameters.cta_location = element.dataset.ctaLocation;
+      if (element.dataset.track === "product_interest") {
         parameters.conversion_type = "product_interest";
         parameters.is_purchase = false;
+        parameters.transport_type = "beacon";
+      } else if (element.dataset.track === "back_to_top") {
+        parameters.transport_type = "beacon";
       }
       track(element.dataset.track, parameters);
     });
@@ -236,7 +342,7 @@
         option.setAttribute("aria-pressed", String(option === button));
       });
       renderSelectionHints();
-      track("color_select", { color: button.dataset.color, page_type: page });
+      track("select_color", { color: button.dataset.color, page_type: page });
     });
   });
 
@@ -246,35 +352,48 @@
         option.setAttribute("aria-pressed", String(option === button));
       });
       renderSelectionHints();
-      track("size_select", { size: button.dataset.size, page_type: page });
+      track("select_size", { size: button.dataset.size, page_type: page });
     });
   });
 
   document.querySelectorAll(".size-guide").forEach(function (guide) {
     guide.addEventListener("toggle", function () {
-      if (guide.open) track("size_guide_view", { page_type: page });
+      if (guide.open) track("size_guide_open", { page_type: page });
     });
   });
 
-  if (page === "thanks") {
-    track("thank_you_view", { page_type: page });
-  }
-
-  var thresholds = [25, 50, 75, 90];
+  var thresholds = [25, 50, 75, 100];
   var sentThresholds = [];
   var scheduled = false;
   function recordScrollDepth() {
     scheduled = false;
     var scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (scrollableHeight <= 0) return;
-    var depth = Math.floor((window.scrollY / scrollableHeight) * 100);
+    var depth = scrollableHeight <= 0
+      || window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+      ? 100
+      : Math.floor((window.scrollY / scrollableHeight) * 100);
     thresholds.forEach(function (threshold) {
-      if (depth >= threshold && sentThresholds.indexOf(threshold) === -1) {
+      if (analyticsEnabled && depth >= threshold && sentThresholds.indexOf(threshold) === -1) {
         sentThresholds.push(threshold);
         track("scroll_depth", { percent_scrolled: threshold, page_type: page });
       }
     });
   }
+
+  var viewedSections = new Set();
+  var sectionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting || !analyticsEnabled) return;
+      var sectionName = entry.target.dataset.sectionName;
+      if (viewedSections.has(sectionName)) return;
+      viewedSections.add(sectionName);
+      track("section_view", { section_name: sectionName, page_type: page });
+      sectionObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll("[data-section-name]").forEach(function (section) {
+    sectionObserver.observe(section);
+  });
 
   window.addEventListener("scroll", function () {
     if (!scheduled) {
@@ -283,4 +402,24 @@
     }
   }, { passive: true });
   recordScrollDepth();
+
+  document.querySelectorAll("[data-cookie-choice]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      updateConsent(button.dataset.cookieChoice);
+    });
+  });
+  document.querySelectorAll("[data-cookie-settings]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var banner = document.getElementById("cookie-consent");
+      banner.hidden = false;
+      banner.querySelector("[data-cookie-choice]").focus();
+    });
+  });
+
+  var consentBanner = document.getElementById("cookie-consent");
+  if (consentChoice === "accepted") {
+    initializeAnalytics();
+  } else if (consentChoice !== "rejected") {
+    consentBanner.hidden = false;
+  }
 }());

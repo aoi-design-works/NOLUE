@@ -26,9 +26,26 @@
       <p class="thanks-kicker" data-i18n="thankYou">THANK YOU!</p>
       <h1 data-i18n="thanksHeadline">商品に興味を持って頂き、ありがとうございます。</h1>
       <p data-i18n-html="thanksMessage">日常に寄り添う、心地よい一着を。<br>もっと自由に、もっと自分らしく。<br>NOLUEが、あなたの毎日を彩りますように。</p>
-      <a class="back-to-top" href="index.html#top" data-i18n="backToTop">TOPに戻る</a>
+      <a class="back-to-top" href="index.html#top" data-track="back_to_top" data-cta-location="thanks_page" data-i18n="backToTop">TOPに戻る</a>
       <p data-i18n="thanksDisclaimer">※こちらはデモサイトです。実際のご注文・決済・商品の発送は行われません。</p>
     </main>
-    <footer class="thanks-footer">© NOLUE</footer>
+    <footer class="thanks-footer">
+      <span>© NOLUE</span>
+      <nav class="footer-privacy" aria-label="Privacy and cookie settings" data-i18n-aria-label="footerPrivacy">
+        <a href="privacy.html" data-i18n="privacyLink">プライバシーポリシー / Privacy Policy</a>
+        <button type="button" data-cookie-settings data-i18n="cookieSettings">Cookie設定</button>
+      </nav>
+    </footer>
+    <section class="cookie-consent" id="cookie-consent" role="region" aria-label="Cookie consent" data-i18n-aria-label="cookieBannerLabel" hidden>
+      <div class="cookie-consent-copy">
+        <p class="cookie-consent-title" data-i18n="cookieBannerTitle">Cookieの利用について</p>
+        <p data-i18n="cookieBannerMessage">同意いただいた場合のみ、GA4を使ってユーザー行動を分析します。選択はフッターからいつでも変更できます。</p>
+        <a class="cookie-consent-policy" href="privacy.html" data-i18n="privacyLink">プライバシーポリシー / Privacy Policy</a>
+      </div>
+      <div class="cookie-consent-actions">
+        <button type="button" data-cookie-choice="accepted" data-i18n="cookieAccept">同意する</button>
+        <button type="button" data-cookie-choice="rejected" data-i18n="cookieReject">拒否する</button>
+      </div>
+    </section>
   </body>
 </html>
