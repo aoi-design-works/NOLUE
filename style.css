@@ -253,7 +253,8 @@ body[data-page="product"] .cookie-consent { bottom: 80px; }
 }
 
 @media (max-width: 600px) {
-  body { font-size: 14px; }
+  :root { --page-gutter: 24px; }
+  body { min-width: 0; font-size: 14px; }
   .site-header { margin: 12px auto; height: 50px; }
   .header-link { font-size: 13px; }
   .header-caption { display: none; }
@@ -274,14 +275,15 @@ body[data-page="product"] .cookie-consent { bottom: 80px; }
   .about-headline { margin-top: 34px; gap: 8px; }
   .about-headline p, .about-headline p:first-child { font-size: 22px; }
   .about-copy { margin-top: 28px; font-size: 14px; line-height: 1.9; }
-  .material-section { margin-top: 68px; grid-template-columns: 1fr; gap: 28px; }
+  .material-section { margin-top: 68px; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .material-section > * { min-width: 0; }
   .material-copy { min-height: auto; height: auto; }
   .material-copy h3 { margin: 28px 0 20px; font-size: 22px; }
   .material-lead { font-size: 14px; line-height: 1.8; }
   .material-points { margin-top: 34px; gap: 20px; }
   .material-points div > p:first-child { font-size: 18px; margin-bottom: 8px; }
   .material-points div > p:last-child { font-size: 14px; }
-  .material-image { height: auto; aspect-ratio: 4 / 5; min-height: 0; border-radius: 16px; }
+  .material-image { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center; min-height: 0; border-radius: 16px; }
   .styling-section { margin-top: 72px; padding-block: 38px; }
   .looks { margin-top: 42px; gap: 64px; }
   .look-card { gap: 20px; }
