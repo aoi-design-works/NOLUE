@@ -1,3 +1,7 @@
+/* GA4を使うときだけ、測定ID（G-XXXXXXXXXX）を入れてください。
+   空欄の間はGoogle Analyticsへデータを送信しません。 */
+const GA4_ID = "G-7GF334TW37";
+
 (function () {
   "use strict";
 
