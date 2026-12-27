@@ -160,7 +160,7 @@
     }
   };
 
-  var gaMeasurementId = "G-V7NQSVXP17";
+  var gaMeasurementId = "G-7GF334TW37";
   var consentStorageKey = "nolue_cookie_consent";
   var consentChoice = window.localStorage.getItem(consentStorageKey);
   var analyticsEnabled = false;
